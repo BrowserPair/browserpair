@@ -32,7 +32,7 @@ Capabilities depend on the website, the agent and your granted permissions. Thes
 
 ## How BrowserPair works
 
-- **Your Chrome:** signed-in sessions remain in your browser profile; the extension observes pages and performs browser actions.
+- **Your Chrome:** signed-in sessions remain in your browser profile; the extension observes pages and performs browser actions, normally in background task tabs.
 - **Scoped access:** keys select browsers and tasks record the requested work.
 - **Human approval:** Standard pauses for sensitive operations; immutable task confirmations apply in both modes.
 - **Durable tasks:** task identity and state survive normal reconnects.
@@ -47,6 +47,12 @@ Agents can observe the whole page, including offscreen controls, and search capt
 Use BrowserPair when your own signed-in profile and user-controlled agent authority are central to the workflow. Use Playwright when you need programmable tests, isolated browser contexts or deterministic CI automation. They serve different needs; choose by the session and verification requirements.
 
 Read the [BrowserPair, Playwright, and Browser Use comparison](https://docs.browserpair.com/compare-browser-automation) for existing-session support and integration choices.
+
+## Plans and usage
+
+Free includes 100 task credits per UTC calendar month, one connected browser and two active agent keys. Pro is €5 per month, with 2,000 credits per paid billing period, up to five browsers and ten active agent keys. Active Pro accounts can buy 1,000 additional non-expiring credits for €3. Monthly credits do not roll over. One accepted browser task uses one credit; browser time, screenshots and individual MCP/REST actions are not billed separately by BrowserPair. A user's AI provider may charge separately. An identical idempotent retry does not create or charge a second task. Check [current pricing](https://browserpair.com/pricing/) and your account's usage for exact limits and reset time.
+
+If a task cannot safely continue, stop it rather than replaying an uncertain action. Cancellation does not undo website changes or prove whether an uncertain action executed. Task-created tabs stay open by default; keeping tabs is useful for manual review. A user-owned tab is never closed by task cleanup.
 
 ## Public resources
 
