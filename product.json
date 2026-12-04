@@ -15,7 +15,9 @@
       "version": "1.1.0",
       "status": "active",
       "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.browserpair%2Fbrowserpair/versions/latest"
-    }
+    },
+    "explicitPathUrl": "https://mcp.browserpair.com/mcp",
+    "externalToolSurface": "OAuth apps receive named action tools; agent keys use task_respond. ChatGPT's published plugin omits WebMCP pass-through and task_batch."
   },
   "clients": [
     {
@@ -39,8 +41,8 @@
       "Standard",
       "Developer"
     ],
-    "websites": "All websites in both modes; Chrome host permission and managed policy still apply.",
-    "tools": "All tools in both modes; advertised MCP tools differ by authentication surface.",
+    "websites": "Neither mode imposes a BrowserPair website allowlist; Chrome protected pages, host permissions, managed policy, browser scope and task intent still apply.",
+    "tools": "Both modes share browser capabilities; advertised MCP tools depend on the authentication surface and client.",
     "standardConfirmations": [
       "payments/purchases",
       "sign-in and account/security changes",
@@ -50,7 +52,8 @@
     ],
     "developerConfirmations": "No mode confirmations; task-requested confirmations still apply.",
     "customization": "No per-site allow lists or per-category switches.",
-    "fileOperations": "Uploads and downloads are enabled by default in both modes, with separate owner-controlled settings; disabling either refuses that operation. Choosing a local file still requires the user."
+    "fileOperations": "Uploads and downloads are enabled by default in both modes, with separate owner-controlled settings; disabling either refuses that operation. Choosing a local file still requires the user.",
+    "externalSensitiveObservation": "Protected-category disclosure is unsupported for external MCP and REST observations in both modes. ChatGPT does not advertise the disclosure request."
   },
   "signIn": {
     "methods": [
@@ -88,5 +91,11 @@
     "billingUnit": "One credit per accepted browser task; individual browser actions are not separately charged.",
     "monthlyCreditsRollOver": false,
     "source": "https://browserpair.com/pricing/"
+  },
+  "extensionPublication": {
+    "version": "0.5.7",
+    "verifiedDate": "2026-12-04",
+    "verification": "Chrome Web Store update service reported status=ok and version=0.5.7. Consult the store for the current version.",
+    "source": "https://chromewebstore.google.com/detail/agdomhjeahcbelohnmjmbldeldclnoof"
   }
 }
