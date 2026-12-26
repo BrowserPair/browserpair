@@ -14,10 +14,11 @@
       "name": "com.browserpair/browserpair",
       "version": "1.1.0",
       "status": "active",
-      "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.browserpair%2Fbrowserpair/versions/latest"
+      "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.browserpair%2Fbrowserpair/versions/latest",
+      "verifiedDate": "2026-12-26"
     },
     "explicitPathUrl": "https://mcp.browserpair.com/mcp",
-    "externalToolSurface": "OAuth apps receive named action tools; agent keys use task_respond. ChatGPT's published plugin omits WebMCP pass-through and task_batch."
+    "externalToolSurface": "Call tools/list to inspect the actual connection. OAuth apps receive named action tools; agent keys use task_respond. ChatGPT's published plugin omits WebMCP pass-through and task_batch."
   },
   "clients": [
     {
@@ -35,7 +36,7 @@
   "dataFlow": "Website sessions remain in the connected profile. Browser observations and task results can flow through BrowserPair to the connected AI app; this is not a local-only processing claim.",
   "sourceCode": "The main application source is private. The public organization contains documentation, examples, workflow guides, and community resources.",
   "pricingSource": "https://browserpair.com/pricing",
-  "lastReviewed": "2026-12-04",
+  "lastReviewed": "2026-12-26",
   "permissions": {
     "modes": [
       "Standard",
@@ -50,7 +51,7 @@
       "sending/publishing",
       "passwords/secrets"
     ],
-    "developerConfirmations": "No mode confirmations; task-requested confirmations still apply.",
+    "developerConfirmations": "Developer requires explicit acknowledgement; it adds no mode confirmations. Task-requested confirmations still apply.",
     "customization": "No per-site allow lists or per-category switches.",
     "fileOperations": "Uploads and downloads are enabled by default in both modes, with separate owner-controlled settings; disabling either refuses that operation. Choosing a local file still requires the user.",
     "externalSensitiveObservation": "Protected-category disclosure is unsupported for external MCP and REST observations in both modes. ChatGPT does not advertise the disclosure request."
@@ -65,17 +66,20 @@
   "rest": {
     "url": "https://api.browserpair.com"
   },
-  "observations": "Full-document interactive refs, including offscreen controls with in_viewport; bounded captured text search via task_find and lists/tables via task_extract.",
+  "observations": "Bounded full-document interactive references, including offscreen controls with in_viewport; captured text search via task_find and lists/tables via task_extract. Unloaded or virtualized content may not be present.",
   "effectRecovery": "Fresh observation and resolution required before retrying uncertain effects; never replay them. Cancelling stops further work without undoing website changes or proving an uncertain outcome.",
   "extensionVersionSource": "https://chromewebstore.google.com/detail/agdomhjeahcbelohnmjmbldeldclnoof",
   "integrations": "https://github.com/BrowserPair/browserpair-integrations",
   "pricing": {
     "currency": "EUR",
     "free": {
-      "monthlyTaskCredits": 100,
+      "monthlyTaskCredits": 50,
       "connectedBrowsers": 1,
       "activeAgentKeys": 2,
-      "creditPeriod": "UTC calendar month"
+      "creditPeriod": "UTC calendar month (reset at 00:00 UTC on day 1)",
+      "legacyMonthlyTaskCredits": 100,
+      "legacyEligibility": "Accounts originally granted 100 Free monthly credits retain that allowance, including after returning from Pro.",
+      "support": "Self-service documentation"
     },
     "pro": {
       "monthlyPrice": 5,
@@ -85,17 +89,33 @@
       "topUp": {
         "price": 3,
         "taskCredits": 1000,
-        "expires": false
-      }
+        "expires": false,
+        "retainedAfterCancellation": true,
+        "availableWith": "Active Pro subscription"
+      },
+      "support": "In-app live support and history while Pro is active"
     },
-    "billingUnit": "One credit per accepted browser task; individual browser actions are not separately charged.",
+    "billingUnit": "One credit per browser-accepted task; no separate BrowserPair charges for individual browser actions, screenshots or time. Unaccepted requests and identical idempotent retries incur no additional charge. AI provider charges are separate.",
     "monthlyCreditsRollOver": false,
     "source": "https://browserpair.com/pricing/"
   },
   "extensionPublication": {
-    "version": "0.5.7",
-    "verifiedDate": "2026-12-04",
-    "verification": "Chrome Web Store update service reported status=ok and version=0.5.7. Consult the store for the current version.",
+    "version": "0.5.22",
+    "verifiedDate": "2026-12-26",
+    "verification": "Public Chrome Web Store listing showed 0.5.22 (updated 26 December 2026). Consult the store for the currently published version; installed versions may differ.",
     "source": "https://chromewebstore.google.com/detail/agdomhjeahcbelohnmjmbldeldclnoof"
+  },
+  "chatgptPublication": {
+    "version": "1.1.1",
+    "verifiedDate": "2026-12-26",
+    "source": "https://chatgpt.com/plugins/plugin_asdk_app_6ac5859a310c8191b959b4cfd69b2668"
+  },
+  "links": {
+    "security": "https://browserpair.com/security/",
+    "privacy": "https://browserpair.com/privacy/",
+    "support": "https://browserpair.com/support/",
+    "feedback": "https://feedback.browserpair.com/",
+    "status": "https://status.browserpair.com/",
+    "changelog": "https://browserpair.com/changelog/"
   }
 }
