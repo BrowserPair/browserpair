@@ -95,9 +95,11 @@
       },
       "support": "In-app live support and history while Pro is active"
     },
-    "billingUnit": "One credit per browser-accepted task; no separate BrowserPair charges for individual browser actions, screenshots or time. Unaccepted requests and identical idempotent retries incur no additional charge. AI provider charges are separate.",
+    "billingUnit": "One credit normally applies per browser-accepted task; no separate BrowserPair charges for individual browser actions, screenshots or time. Unaccepted requests and identical idempotent retries incur no additional charge. AI provider charges are separate.",
     "monthlyCreditsRollOver": false,
-    "source": "https://browserpair.com/pricing/"
+    "source": "https://browserpair.com/pricing/",
+    "noEffectCreditException": "Tasks cancelled or blocked before any page action occurs do not consume a monthly credit, as documented in the product changelog.",
+    "noEffectCreditExceptionSource": "https://browserpair.com/changelog/"
   },
   "extensionPublication": {
     "version": "0.5.22",
